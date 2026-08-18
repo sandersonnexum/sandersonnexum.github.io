@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanderson Machado — Prancha de Projeto</title>
+  <meta name="description"
+    content="Sanderson Machado — Desenvolvedor .NET Backend Júnior. Clean Architecture, DDD, Azure. Nexum: Business First, Code Later.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --paper: #0D2340;
+      --paper-alt: #0A1D38;
+      --card: #123055;
+      --ink: #F2F6FB;
+      --ink-soft: #B9CADE;
+      --ink-faint: #7C93B3;
+      --line: rgba(255, 255, 255, .14);
+      --line-strong: rgba(255, 255, 255, .28);
+      --rust: #F0A15E;
+      --rust-soft: rgba(240, 161, 94, .14);
+      --graphite: #8DA0BC;
+      --display: 'Oswald', sans-serif;
+      --serif: 'Source Serif 4', serif;
+      --mono: 'IBM Plex Mono', monospace;
+      --maxw: 1040px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--serif);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--ink);
+      text-decoration-color: var(--line-strong);
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--rust);
+      text-decoration-color: var(--rust);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--rust);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 26px;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* blueprint grid background */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 36px 36px;
+      opacity: .55;
+    }
+
+    .reg-mark {
+      position: fixed;
+      width: 26px;
+      height: 26px;
+      border-color: var(--ink);
+      opacity: .4;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .reg-mark.tl {
+      top: 16px;
+      left: 16px;
+      border-top: 1.5px solid;
+      border-left: 1.5px solid;
+    }
+
+    .reg-mark.br {
+      bottom: 16px;
+      right: 16px;
+      border-bottom: 1.5px solid;
+      border-right: 1.5px solid;
+    }
+
+    /* title block, like a real drawing sheet */
+    .titleblock {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 6;
+      font-family: var(--mono);
+      font-size: .62rem;
+      color: var(--ink-soft);
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      padding: 8px 12px;
+      line-height: 1.5;
+      letter-spacing: .02em;
+      display: none;
+    }
+
+    @media (min-width:820px) {
+      .titleblock {
+        display: block;
+      }
+    }
+
+    .titleblock b {
+      color: var(--ink);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(13, 35, 64, .88);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    nav .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .brand {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: .95rem;
+      letter-spacing: .02em;
+    }
+
+    .brand span {
+      color: var(--rust);
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 26px;
+      font-family: var(--mono);
+      font-size: .74rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .navlinks a {
+      color: var(--ink-soft);
+      text-decoration: none;
+    }
+
+    .navlinks a:hover {
+      color: var(--rust);
+    }
+
+    @media (max-width:640px) {
+      .navlinks {
+        display: none;
+      }
+    }
+
+    /* HERO */
+    header.hero {
+      padding: 80px 0 60px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (min-width:840px) {
+      .hero-grid {
+        grid-template-columns: 1.15fr .85fr;
+      }
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: .72rem;
+      letter-spacing: .14em;
+      color: var(--rust);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: clamp(2rem, 4.6vw, 3.1rem);
+      line-height: 1.12;
+      letter-spacing: -.005em;
+    }
+
+    .lede {
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      color: var(--ink-soft);
+      max-width: 52ch;
+      margin: 20px 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      font-family: var(--mono);
+      font-size: .78rem;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      padding: 12px 20px;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-block;
+      transition: background .18s, color .18s;
+    }
+
+    .btn.primary {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn.primary:hover {
+      background: var(--rust);
+      border-color: var(--rust);
+      color: var(--paper);
+    }
+
+    .btn.ghost:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    /* signature diagram: clean architecture rings */
+    .diagram-wrap {
+      position: relative;
+      aspect-ratio: 1/1;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .diagram-wrap svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .ring {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 1.1;
+    }
+
+    .ring.domain {
+      stroke: var(--rust);
+    }
+
+    .diag-label {
+      font-family: var(--mono);
+      font-size: 8.5px;
+      fill: var(--ink-soft);
+      letter-spacing: .04em;
+    }
+
+    .diag-core-label {
+      font-family: var(--mono);
+      font-size: 8px;
+      fill: var(--rust);
+      letter-spacing: .03em;
+    }
+
+    .draw {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: draw 2.2s ease forwards;
+    }
+
+    @keyframes draw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .diag-cap {
+      text-align: center;
+      font-family: var(--mono);
+      font-size: .66rem;
+      color: var(--graphite);
+      margin-top: 10px;
+      letter-spacing: .03em;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 76px 0;
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .sec-num {
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--ink-faint);
+      letter-spacing: .08em;
+    }
+
+    .sec-title {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 1.6rem;
+      letter-spacing: -.01em;
+    }
+
+    .sec-sub {
+      font-family: var(--serif);
+      color: var(--ink-soft);
+      font-size: .98rem;
+      margin-top: 8px;
+      max-width: 60ch;
+      flex-basis: 100%;
+    }
+
+    /* PROJETOS (first section after hero) */
+    .proj-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .proj-card {
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      padding: 26px;
+      position: relative;
+    }
+
+    .proj-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .proj-role {
+      font-family: var(--mono);
+      font-size: .68rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .proj-status {
+      font-family: var(--mono);
+      font-size: .68rem;
+      color: var(--ink-faint);
+    }
+
+    .proj-card h3 {
+      font-family: var(--display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .proj-desc {
+      color: var(--ink-soft);
+      font-size: .96rem;
+      max-width: 66ch;
+      margin-bottom: 14px;
+    }
+
+    .proj-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      margin-bottom: 14px;
+    }
+
+    .proj-fact {
+      font-family: var(--mono);
+      font-size: .76rem;
+      color: var(--ink);
+    }
+
+    .proj-fact span {
+      display: block;
+      font-size: .64rem;
+      color: var(--ink-faint);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: .7rem;
+      color: var(--ink-soft);
+      border: 1px solid var(--line-strong);
+      padding: 3px 8px;
+    }
+
+    .proj-links {
+      display: flex;
+      gap: 16px;
+      font-family: var(--mono);
+      font-size: .78rem;
+      flex-wrap: wrap;
+    }
+
+    .proj-links .disabled {
+      color: var(--ink-faint);
+    }
+
+    /* seal for PTD award */
+    .seal {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      width: 64px;
+      height: 64px;
+      border: 1.5px solid var(--rust);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      font-family: var(--mono);
+      color: var(--rust);
+      text-align: center;
+      transform: rotate(-8deg);
+    }
+
+    .seal .n {
+      font-family: var(--display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .seal .t {
+      font-size: .46rem;
+      letter-spacing: .03em;
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    /* sketch wireframe of clinker calculus UI */
+    .sketch {
+      border: 1px solid var(--line-strong);
+      background: var(--paper-alt);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .sketch svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .sketch-cap {
+      font-family: var(--mono);
+      font-size: .64rem;
+      color: var(--ink-faint);
+      margin-top: 8px;
+      letter-spacing: .02em;
+    }
+
+    .proj-mini-head {
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--ink-faint);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin: 44px 0 18px;
+    }
+
+    .proj-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .proj-mini {
+      border: 1px solid var(--line);
+      padding: 16px;
+      background: var(--card);
+    }
+
+    .proj-mini h4 {
+      font-family: var(--display);
+      font-size: .98rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .proj-mini p {
+      color: var(--ink-soft);
+      font-size: .84rem;
+      margin-bottom: 8px;
+    }
+
+    .proj-mini a {
+      font-family: var(--mono);
+      font-size: .74rem;
+    }
+
+    /* SOBRE */
+    #sobre p {
+      color: var(--ink-soft);
+      max-width: 68ch;
+      font-size: 1.03rem;
+      margin-bottom: 16px;
+    }
+
+    #sobre p strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* EXPERIÊNCIA */
+    .timeline {
+      border-left: 1px solid var(--line-strong);
+      margin-left: 4px;
+    }
+
+    .tl-item {
+      position: relative;
+      padding: 0 0 36px 26px;
+    }
+
+    .tl-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -5px;
+      top: 4px;
+      width: 8px;
+      height: 8px;
+      background: var(--paper);
+      border: 1.5px solid var(--ink);
+    }
+
+    .tl-item.done::before {
+      border-color: var(--rust);
+      background: var(--rust);
+    }
+
+    .tl-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .tl-role {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    .tl-period {
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--ink-faint);
+      white-space: nowrap;
+    }
+
+    .tl-org {
+      font-family: var(--mono);
+      font-size: .78rem;
+      color: var(--rust);
+      margin-bottom: 8px;
+    }
+
+    .tl-desc {
+      color: var(--ink-soft);
+      font-size: .94rem;
+      max-width: 62ch;
+    }
+
+    .tl-desc li {
+      margin: 3px 0 3px 18px;
+    }
+
+    /* STACK */
+    .stack-group {
+      margin-bottom: 26px;
+    }
+
+    .stack-label {
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--rust);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-family: var(--mono);
+      font-size: .78rem;
+      padding: 6px 12px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      background: var(--card);
+    }
+
+    /* FORMAÇÃO */
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    @media (min-width:760px) {
+      .grid2 {
+        grid-template-columns: 1.1fr .9fr;
+      }
+    }
+
+    .edu-block h3 {
+      font-family: var(--display);
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .edu-block .org {
+      font-family: var(--mono);
+      font-size: .78rem;
+      color: var(--rust);
+      margin-bottom: 4px;
+    }
+
+    .edu-block .period {
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--ink-faint);
+      margin-bottom: 12px;
+    }
+
+    .edu-block p {
+      color: var(--ink-soft);
+      font-size: .94rem;
+    }
+
+    .cert-list {
+      list-style: none;
+    }
+
+    .cert-list li {
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      background: var(--card);
+    }
+
+    .cert-list .cname {
+      font-family: var(--display);
+      font-size: .92rem;
+      font-weight: 600;
+    }
+
+    .cert-list .cmeta {
+      font-family: var(--mono);
+      font-size: .7rem;
+      color: var(--ink-faint);
+      margin-top: 3px;
+    }
+
+    /* CONTATO */
+    footer {
+      padding: 70px 0 44px;
+      border-top: 1px solid var(--line-strong);
+    }
+
+    footer p {
+      color: var(--ink-soft);
+      max-width: 52ch;
+      margin-bottom: 30px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 50px;
+    }
+
+    .contact-card {
+      flex: 1 1 190px;
+      border: 1px solid var(--line-strong);
+      padding: 16px;
+      background: var(--card);
+    }
+
+    .contact-card .clabel {
+      font-family: var(--mono);
+      font-size: .66rem;
+      color: var(--ink-faint);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .contact-card a {
+      font-family: var(--mono);
+      font-size: .88rem;
+    }
+
+    .foot-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: .68rem;
+      color: var(--ink-faint);
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="reg-mark tl" aria-hidden="true"></div>
+  <div class="reg-mark br" aria-hidden="true"></div>
+  <div class="titleblock" aria-hidden="true">
+    PROJETO: <b>S. MACHADO</b><br>
+    FOLHA: 01/01 &nbsp;REV: 2026.08<br>
+    ESCALA: — &nbsp;NEXUM
+  </div>
+
+  <nav>
+    <div class="wrap">
+      <div class="brand">SANDERSON MACHADO <span>· NEXUM</span></div>
+      <div class="navlinks">
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#experiencia">Experiência</a>
+        <a href="#stack">Stack</a>
+        <a href="#contato">Contato</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Nexum — Business First, Code Later</div>
+          <h1>Desenvolvedor .NET Backend, formado em resolver problema real antes de código</h1>
+          <p class="lede">Clean Architecture e DDD aplicados fora do papel — em sistemas que já rodam com cliente e
+            usuário de verdade. Busco minha primeira posição júnior pra crescer junto de um time.</p>
+          <div class="hero-actions">
+            <a href="#projetos" class="btn primary">Ver projetos</a>
+            <a href="#contato" class="btn ghost">Contato</a>
+          </div>
+        </div>
+        <div>
+          <div class="diagram-wrap">
+            <svg viewBox="0 0 200 200" aria-label="Diagrama de Clean Architecture, camadas em anéis concêntricos">
+              <circle class="ring draw" cx="100" cy="100" r="90" style="animation-delay:0s" />
+              <circle class="ring draw" cx="100" cy="100" r="66" style="animation-delay:.2s" />
+              <circle class="ring draw" cx="100" cy="100" r="42" style="animation-delay:.4s" />
+              <circle class="ring domain draw" cx="100" cy="100" r="20" style="animation-delay:.6s" />
+              <text class="diag-label" x="100" y="16" text-anchor="middle">PRESENTATION</text>
+              <text class="diag-label" x="100" y="40" text-anchor="middle">INFRASTRUCTURE</text>
+              <text class="diag-label" x="100" y="64" text-anchor="middle">APPLICATION</text>
+              <text class="diag-core-label" x="100" y="103" text-anchor="middle">DOMAIN</text>
+            </svg>
+          </div>
+          <div class="diag-cap">Clean Architecture — dependências sempre apontando pro centro</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="projetos">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">Projetos</h2>
+        <p class="sec-sub">Trabalho real, com cliente, equipe e decisão de arquitetura — não só exercício de curso.</p>
+      </div>
+
+      <div class="proj-grid">
+
+        <div class="proj-card">
+          <div class="proj-top">
+            <span class="proj-role">PO &amp; Tech Lead Backend</span>
+            <span class="proj-status">Projeto Integrador IV · iniciado no PI I · jan 2025 — atual</span>
+          </div>
+          <h3>Vitalitas</h3>
+          <p class="proj-desc">Sistema de gestão para academias de bairro. Sou PO — valido requisitos, converso com
+            stakeholders, respondo pela equipe — e Tech Lead Backend, decidindo arquitetura e opinando também no
+            frontend.</p>
+          <div class="proj-facts">
+            <div class="proj-fact"><span>Time</span>6 pessoas</div>
+            <div class="proj-fact"><span>Perfis de acesso</span>4 (Admin, Funcionário, Professor, Aluno)</div>
+            <div class="proj-fact"><span>Segurança</span>bcrypt, JWT</div>
+          </div>
+          <div class="tags">
+            <span class="tag">C#</span><span class="tag">ASP.NET Core</span><span class="tag">React</span>
+            <span class="tag">TypeScript</span><span class="tag">SQL Server</span>
+          </div>
+          <div class="proj-links">
+            <span class="disabled">Repositório privado — Azure DevOps</span>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-top">
+            <span class="proj-role">Arquitetura &amp; Backend</span>
+            <span class="proj-status">Projeto em dupla · dez 2025 — atual</span>
+          </div>
+          <h3>Vestigia</h3>
+          <p class="proj-desc">Sistema de gestão financeira pessoal (PFM) inteligente. Clean Architecture e DDD isolando
+            as regras de negócio financeiras, com planejamento de integração de IA para análise preditiva de gastos.</p>
+          <div class="proj-facts">
+            <div class="proj-fact"><span>Equipe</span>2 pessoas</div>
+            <div class="proj-fact"><span>Fase</span>Iniciação e modelagem</div>
+            <div class="proj-fact"><span>Documentação</span>ADRs</div>
+          </div>
+          <div class="tags">
+            <span class="tag">.NET 9</span><span class="tag">C#</span><span class="tag">Entity Framework Core</span>
+            <span class="tag">SQL Server</span><span class="tag">Clean Architecture</span><span class="tag">DDD</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/sandersonnexum/Vestigia" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-top">
+            <span class="proj-role">Gestor de Projetos &amp; Dev Full-Stack</span>
+            <span class="proj-status">Cronos Tecnologia · mai 2026 — atual</span>
+          </div>
+          <h3>Clinker Calculus</h3>
+          <p class="proj-desc">Sistema web para a <strong>Clinker Engenharia</strong> (Engenharia Civil), contratado
+            formalmente via TAP, centralizando dados operacionais hoje controlados em papel e digital de forma
+            descentralizada — processo novo para a sede física que a empresa acabou de abrir.</p>
+          <div class="sketch">
+            <img src="clinker-login.png" alt="Tela de login do Clinker Calculus">
+            <div class="sketch-cap">Clinker Calculus — Tela de autenticação</div>
+          </div>
+          <div class="proj-facts">
+            <div class="proj-fact"><span>Equipe</span>2 devs</div>
+            <div class="proj-fact"><span>Escopo MVP</span>Login, materiais, projetos</div>
+            <div class="proj-fact"><span>Perfis</span>Gestor, admin, operacional</div>
+            <div class="proj-fact"><span>Modelagem</span>12 tabelas no DER</div>
+          </div>
+          <div class="tags">
+            <span class="tag">.NET 9</span><span class="tag">Clean Architecture</span><span class="tag">DDD</span>
+            <span class="tag">Entity Framework Core</span><span class="tag">Azure App Services</span>
+          </div>
+          <div class="proj-links">
+            <span class="disabled">Repositório privado — projeto de cliente</span>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="seal"><span class="n">1º</span><span class="t">PRÊMIO<br>MGI · 2025</span></div>
+          <div class="proj-top">
+            <span class="proj-role">Estágio · Ministério da Defesa (DTI)</span>
+            <span class="proj-status">set 2024 — ago 2026 (concluído)</span>
+          </div>
+          <h3>PTD — Plano de Transformação Digital</h3>
+          <p class="proj-desc">Desenvolvi sozinho o PTD do Ministério da Defesa, premiado com 1º lugar na categoria
+            Destaque em Gestão e Governança pelo MGI. Também desenvolvi sozinho o PLOA Hub (planejamento orçamentário) e
+            o Portal de Entregas (relatório de gestão anual).</p>
+          <div class="proj-facts">
+            <div class="proj-fact"><span>Reconhecimento</span>1º lugar, MGI 2025</div>
+            <div class="proj-fact"><span>Entregas</span>PTD, PLOA Hub, Portal de Entregas</div>
+          </div>
+          <div class="tags">
+            <span class="tag">Power Apps</span><span class="tag">Power Automate</span><span
+              class="tag">SharePoint</span>
+            <span class="tag">Segurança da Informação</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="proj-mini-head">Outros projetos</div>
+      <div class="proj-mini-grid">
+        <div class="proj-mini">
+          <h4>Organum</h4>
+          <p>Biblioteca pessoal e comunidade leitora — full stack solo em Go, Vue.js 3 e MongoDB, API REST documentada
+            via Postman.</p>
+          <a href="https://github.com/sandersonnexum/Organum" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="proj-mini">
+          <h4>Ratio Culinae</h4>
+          <p>App Android nativo em Java com API Gemini para sugestão de receitas, Firebase Auth e cadastro de
+            ingredientes por voz.</p>
+          <a href="https://github.com/sandersonnexum/RC-Android" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="proj-mini">
+          <h4>Apparatus Operandi</h4>
+          <p>Shell de linha de comando em C++ para o MiniSO — autenticação, controle de acesso a arquivos e persistência
+            entre sessões.</p>
+          <a href="https://github.com/sandersonnexum/Apparatus-Operandi" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="proj-mini">
+          <h4>Conclave</h4>
+          <p>Interface web responsiva em HTML e CSS puro, com foco em acessibilidade e otimização de layout.</p>
+          <a href="https://github.com/sandersonnexum/Conclave-Movie-UX" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title">Sobre</h2>
+      </div>
+      <p><strong>Sou Desenvolvedor Backend .NET em formação</strong>, focado em construir a ponte entre engenharia de
+        software e resultado de negócio. Acredito que código só gera valor quando resolve uma dor real do negócio.</p>
+      <p>No estágio no DTI (Ministério da Defesa), desenvolvi sozinho o PTD — Plano de Transformação Digital do
+        Ministério —, premiado com 1º lugar pelo MGI. Aplico Clean Architecture e DDD em projetos de backend: lidero um
+        time de 6 pessoas no Vitalitas e desenvolvo o Vestigia, em dupla, ainda em andamento. Atualmente sou freelancer
+        via Cronos Tecnologia num sistema de gestão para uma empresa de engenharia civil, com arquitetura de nuvem
+        pensada para custo desde o início.</p>
+      <p>Busco minha primeira oportunidade como desenvolvedor backend júnior, para crescer ao lado de um time que
+        valorize boas práticas de arquitetura — e sigo disponível para projetos freelance via Nexum.</p>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title">Experiência</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-role">Desenvolvedor .NET Full Stack (Freelance)</span>
+            <span class="tl-period">mai 2026 — atual</span>
+          </div>
+          <div class="tl-org">Cronos Tecnologia</div>
+          <div class="tl-desc">Soluções corporativas sob medida como parceria dentro da minha operação Nexum. Projeto
+            atual: Clinker Calculus (ver Projetos).</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-head">
+            <span class="tl-role">Vice-Representante de Turma</span>
+            <span class="tl-period">fev 2026 — atual</span>
+          </div>
+          <div class="tl-org">UniCEUB</div>
+          <div class="tl-desc">Elo de comunicação entre os estudantes do último ano de Ciência da Computação e a
+            coordenação acadêmica.</div>
+        </div>
+        <div class="tl-item done">
+          <div class="tl-head">
+            <span class="tl-role">Estagiário de Desenvolvimento e Governança de TI</span>
+            <span class="tl-period">set 2024 — ago 2026</span>
+          </div>
+          <div class="tl-org">Ministério da Defesa (DTI)</div>
+          <div class="tl-desc">PTD, PLOA Hub e Portal de Entregas — ver detalhes em Projetos.</div>
+        </div>
+        <div class="tl-item done">
+          <div class="tl-head">
+            <span class="tl-role">Voluntário Técnico em Projetos Ágeis</span>
+            <span class="tl-period">jun 2025 — abr 2026</span>
+          </div>
+          <div class="tl-org">PMI Distrito Federal</div>
+          <div class="tl-desc">Prospecção de fornecedores, sustentação de infraestrutura web e staff no PMI-DF Summit
+            2025. Certificado de Apreciação por Excelência em Voluntariado (PMI, dez/2025).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2 class="sec-title">Stack &amp; Competências</h2>
+      </div>
+      <div class="stack-group">
+        <div class="stack-label">Linguagens &amp; Frameworks</div>
+        <div class="chip-row">
+          <span class="chip">C#</span><span class="chip">.NET 9</span><span class="chip">ASP.NET Core</span>
+          <span class="chip">Go (Golang)</span><span class="chip">React</span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <div class="stack-label">Arquitetura &amp; Qualidade</div>
+        <div class="chip-row">
+          <span class="chip">Clean Architecture</span><span class="chip">Domain-Driven Design</span>
+          <span class="chip">SOLID</span><span class="chip">APIs RESTful</span><span class="chip">xUnit</span>
+          <span class="chip">Swagger</span><span class="chip">ADRs</span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <div class="stack-label">Dados &amp; Nuvem</div>
+        <div class="chip-row">
+          <span class="chip">SQL Server</span><span class="chip">Entity Framework Core</span>
+          <span class="chip">Microsoft Azure</span><span class="chip">App Services</span><span class="chip">Function
+            Apps</span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <div class="stack-label">Governança &amp; Ferramentas</div>
+        <div class="chip-row">
+          <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Scrum</span>
+          <span class="chip">Power Automate</span><span class="chip">SharePoint</span>
+          <span class="chip">Engenharia de Requisitos</span><span class="chip">Segurança da Informação</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="formacao">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <h2 class="sec-title">Formação &amp; Certificações</h2>
+      </div>
+      <div class="grid2">
+        <div class="edu-block">
+          <h3>Bacharelado em Ciência da Computação</h3>
+          <div class="org">UniCEUB — Centro Universitário de Brasília</div>
+          <div class="period">jan 2023 — dez 2026 (previsão) · 8º semestre · MGA 9,0</div>
+          <p>Cursando atualmente Teste e Qualidade de Software, Segurança Digital, Computação em Nuvem (optativa) e o
+            Projeto Integrador IV (Vitalitas).</p>
+        </div>
+        <ul class="cert-list">
+          <li>
+            <div class="cname">Formação .NET Developer (93h)</div>
+            <div class="cmeta">DIO, 2025 — C#, .NET, EF Core, Azure, xUnit</div>
+          </li>
+          <li>
+            <div class="cname">Conceitos Básicos de Redes</div>
+            <div class="cmeta">Cisco, 2025 — Modelo OSI, TCP/IP, segurança de redes</div>
+          </li>
+          <li>
+            <div class="cname">Certificado de Apreciação por Excelência em Voluntariado</div>
+            <div class="cmeta">PMI, dez/2025</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contato">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">06</span>
+        <h2 class="sec-title">Contato</h2>
+      </div>
+      <p>Aberto a oportunidades como desenvolvedor .NET backend júnior e a projetos freelance via Nexum. Vamos
+        conversar?</p>
+      <div class="contact-row">
+        <div class="contact-card">
+          <div class="clabel">E-mail</div>
+          <a href="mailto:sandersonmachado05@outlook.com">sandersonmachado05@outlook.com</a>
+        </div>
+        <div class="contact-card">
+          <div class="clabel">LinkedIn</div>
+          <a href="https://linkedin.com/in/sandersonnexum" target="_blank"
+            rel="noopener">linkedin.com/in/sandersonnexum</a>
+        </div>
+        <div class="contact-card">
+          <div class="clabel">GitHub</div>
+          <a href="https://github.com/sandersonnexum" target="_blank" rel="noopener">github.com/sandersonnexum</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Sanderson Machado — Nexum</span>
+        <span>Business First, Code Later</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
