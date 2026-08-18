@@ -11,6 +11,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap"
     rel="stylesheet">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' fill='%230D2340' stroke='%23F0A15E' stroke-width='1.5'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='13' font-weight='700' fill='%23F2F6FB'%3ESM%3C/text%3E%3C/svg%3E">
   <style>
     :root {
       --paper: #0D2340;
@@ -28,6 +30,23 @@
       --serif: 'Source Serif 4', serif;
       --mono: 'IBM Plex Mono', monospace;
       --maxw: 1040px;
+
+      /* type scale */
+      --fs-2xs: .74rem;
+      /* micro uppercase labels */
+      --fs-xs: .84rem;
+      /* tags, dates, nav, buttons */
+      --fs-sm: .98rem;
+      /* numbers, indices, data values */
+      --fs-base: 1.04rem;
+      /* body paragraphs */
+      --fs-md: 1.15rem;
+      /* lede, card titles */
+      --fs-lg: 1.45rem;
+      /* h3-level titles */
+      --fs-xl: 1.85rem;
+      /* section titles */
+      --fs-hero: clamp(2.2rem, 4.8vw, 3.4rem);
     }
 
     * {
@@ -128,11 +147,11 @@
     /* title block, like a real drawing sheet */
     .titleblock {
       position: fixed;
-      top: 16px;
+      top: 76px;
       right: 16px;
       z-index: 6;
       font-family: var(--mono);
-      font-size: .62rem;
+      font-size: var(--fs-2xs);
       color: var(--ink-soft);
       border: 1px solid var(--line-strong);
       background: var(--card);
@@ -183,7 +202,7 @@
       display: flex;
       gap: 26px;
       font-family: var(--mono);
-      font-size: .74rem;
+      font-size: var(--fs-xs);
       letter-spacing: .04em;
       text-transform: uppercase;
     }
@@ -224,7 +243,7 @@
 
     .eyebrow {
       font-family: var(--mono);
-      font-size: .72rem;
+      font-size: var(--fs-xs);
       letter-spacing: .14em;
       color: var(--rust);
       text-transform: uppercase;
@@ -234,14 +253,14 @@
     h1 {
       font-family: var(--display);
       font-weight: 600;
-      font-size: clamp(2rem, 4.6vw, 3.1rem);
+      font-size: var(--fs-hero);
       line-height: 1.12;
       letter-spacing: -.005em;
     }
 
     .lede {
       font-family: var(--serif);
-      font-size: 1.12rem;
+      font-size: var(--fs-md);
       color: var(--ink-soft);
       max-width: 52ch;
       margin: 20px 0 28px;
@@ -255,7 +274,7 @@
 
     .btn {
       font-family: var(--mono);
-      font-size: .78rem;
+      font-size: var(--fs-xs);
       letter-spacing: .03em;
       text-transform: uppercase;
       padding: 12px 20px;
@@ -269,12 +288,18 @@
     .btn.primary {
       background: var(--ink);
       color: var(--paper);
+      box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--ink);
     }
 
     .btn.primary:hover {
       background: var(--rust);
       border-color: var(--rust);
       color: var(--paper);
+      box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--rust);
+    }
+
+    .btn.ghost {
+      border-style: dashed;
     }
 
     .btn.ghost:hover {
@@ -307,14 +332,14 @@
 
     .diag-label {
       font-family: var(--mono);
-      font-size: 8.5px;
+      font-size: 9.5px;
       fill: var(--ink-soft);
       letter-spacing: .04em;
     }
 
     .diag-core-label {
       font-family: var(--mono);
-      font-size: 8px;
+      font-size: 9px;
       fill: var(--rust);
       letter-spacing: .03em;
     }
@@ -334,16 +359,59 @@
     .diag-cap {
       text-align: center;
       font-family: var(--mono);
-      font-size: .66rem;
+      font-size: var(--fs-2xs);
       color: var(--graphite);
       margin-top: 10px;
       letter-spacing: .03em;
+    }
+
+    .dim-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .dim-cap {
+      width: 1px;
+      height: 8px;
+      background: var(--ink-faint);
+      flex: none;
+    }
+
+    .dim-rule {
+      flex: 1;
+      height: 1px;
+      background: var(--ink-faint);
+    }
+
+    .dim-label {
+      font-family: var(--mono);
+      font-size: var(--fs-2xs);
+      letter-spacing: .08em;
+      color: var(--ink-faint);
+      white-space: nowrap;
+      text-transform: uppercase;
     }
 
     /* SECTIONS */
     section {
       padding: 76px 0;
       border-top: 1px solid var(--line-strong);
+      background-image: repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px 12px);
+      background-size: 100% 6px;
+      background-repeat: no-repeat;
+      background-position: top;
+    }
+
+    @media (max-width:640px) {
+      section {
+        padding: 52px 0;
+      }
+
+      header.hero {
+        padding: 56px 0 40px;
+      }
     }
 
     .sec-head {
@@ -354,26 +422,45 @@
       flex-wrap: wrap;
     }
 
+    .sheet-code {
+      font-family: var(--mono);
+      font-size: var(--fs-2xs);
+      color: var(--ink-faint);
+      letter-spacing: .06em;
+      margin-left: auto;
+    }
+
     .sec-num {
       font-family: var(--mono);
-      font-size: .72rem;
+      font-weight: 600;
+      font-size: 2.1rem;
       color: var(--ink-faint);
-      letter-spacing: .08em;
+      letter-spacing: .02em;
+      line-height: 1;
     }
 
     .sec-title {
       font-family: var(--display);
       font-weight: 600;
-      font-size: 1.6rem;
+      font-size: var(--fs-xl);
       letter-spacing: -.01em;
     }
 
     .sec-sub {
       font-family: var(--serif);
       color: var(--ink-soft);
-      font-size: .98rem;
+      font-size: var(--fs-base);
       margin-top: 8px;
       max-width: 60ch;
+      flex-basis: 100%;
+    }
+
+    .proj-legend {
+      font-family: var(--mono);
+      font-size: var(--fs-2xs);
+      color: var(--ink-faint);
+      letter-spacing: .02em;
+      margin-top: 10px;
       flex-basis: 100%;
     }
 
@@ -391,6 +478,47 @@
       position: relative;
     }
 
+    .proj-card.in-progress {
+      border-style: dashed;
+    }
+
+    .proj-card::before,
+    .proj-card::after,
+    .contact-card::before,
+    .contact-card::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-color: var(--ink-faint);
+      opacity: .7;
+    }
+
+    .proj-card::before,
+    .contact-card::before {
+      top: -1px;
+      left: -1px;
+      border-top: 1.5px solid;
+      border-left: 1.5px solid;
+    }
+
+    .proj-card::after,
+    .contact-card::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 1.5px solid;
+      border-right: 1.5px solid;
+    }
+
+    .proj-index {
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: var(--fs-sm);
+      color: var(--ink-faint);
+      letter-spacing: .04em;
+      margin-right: 10px;
+    }
+
     .proj-top {
       display: flex;
       justify-content: space-between;
@@ -402,7 +530,7 @@
 
     .proj-role {
       font-family: var(--mono);
-      font-size: .68rem;
+      font-size: var(--fs-2xs);
       letter-spacing: .05em;
       text-transform: uppercase;
       color: var(--ink-soft);
@@ -410,20 +538,20 @@
 
     .proj-status {
       font-family: var(--mono);
-      font-size: .68rem;
+      font-size: var(--fs-2xs);
       color: var(--ink-faint);
     }
 
     .proj-card h3 {
       font-family: var(--display);
-      font-size: 1.3rem;
+      font-size: var(--fs-lg);
       font-weight: 600;
       margin-bottom: 8px;
     }
 
     .proj-desc {
       color: var(--ink-soft);
-      font-size: .96rem;
+      font-size: var(--fs-base);
       max-width: 66ch;
       margin-bottom: 14px;
     }
@@ -437,17 +565,19 @@
 
     .proj-fact {
       font-family: var(--mono);
-      font-size: .76rem;
+      font-weight: 600;
+      font-size: var(--fs-sm);
       color: var(--ink);
     }
 
     .proj-fact span {
       display: block;
-      font-size: .64rem;
+      font-size: var(--fs-2xs);
       color: var(--ink-faint);
       letter-spacing: .04em;
       text-transform: uppercase;
       margin-bottom: 2px;
+      font-weight: 400;
     }
 
     .tags {
@@ -459,7 +589,7 @@
 
     .tag {
       font-family: var(--mono);
-      font-size: .7rem;
+      font-size: var(--fs-xs);
       color: var(--ink-soft);
       border: 1px solid var(--line-strong);
       padding: 3px 8px;
@@ -469,12 +599,25 @@
       display: flex;
       gap: 16px;
       font-family: var(--mono);
-      font-size: .78rem;
+      font-size: var(--fs-xs);
       flex-wrap: wrap;
     }
 
     .proj-links .disabled {
       color: var(--ink-faint);
+    }
+
+    .proj-links a::after,
+    .proj-mini a::after {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-left: 5px;
+      border-top: 1.3px solid currentColor;
+      border-right: 1.3px solid currentColor;
+      transform: rotate(45deg) translate(-1px, 1px);
+      vertical-align: middle;
     }
 
     /* seal for PTD award */
@@ -498,13 +641,13 @@
 
     .seal .n {
       font-family: var(--display);
-      font-size: 1.1rem;
+      font-size: 1.4rem;
       font-weight: 700;
       line-height: 1;
     }
 
     .seal .t {
-      font-size: .46rem;
+      font-size: .52rem;
       letter-spacing: .03em;
       line-height: 1.2;
       margin-top: 2px;
@@ -525,7 +668,7 @@
 
     .sketch-cap {
       font-family: var(--mono);
-      font-size: .64rem;
+      font-size: var(--fs-2xs);
       color: var(--ink-faint);
       margin-top: 8px;
       letter-spacing: .02em;
@@ -533,7 +676,7 @@
 
     .proj-mini-head {
       font-family: var(--mono);
-      font-size: .72rem;
+      font-size: var(--fs-xs);
       color: var(--ink-faint);
       letter-spacing: .08em;
       text-transform: uppercase;
@@ -554,27 +697,36 @@
 
     .proj-mini h4 {
       font-family: var(--display);
-      font-size: .98rem;
+      font-size: var(--fs-md);
       font-weight: 600;
       margin-bottom: 6px;
     }
 
+    .mini-index {
+      font-family: var(--mono);
+      font-weight: 600;
+      font-size: var(--fs-sm);
+      color: var(--ink-faint);
+      letter-spacing: .04em;
+      margin-right: 8px;
+    }
+
     .proj-mini p {
       color: var(--ink-soft);
-      font-size: .84rem;
+      font-size: var(--fs-xs);
       margin-bottom: 8px;
     }
 
     .proj-mini a {
       font-family: var(--mono);
-      font-size: .74rem;
+      font-size: var(--fs-xs);
     }
 
     /* SOBRE */
     #sobre p {
       color: var(--ink-soft);
       max-width: 68ch;
-      font-size: 1.03rem;
+      font-size: var(--fs-md);
       margin-bottom: 16px;
     }
 
@@ -626,26 +778,26 @@
     .tl-role {
       font-family: var(--display);
       font-weight: 600;
-      font-size: 1.05rem;
+      font-size: var(--fs-md);
     }
 
     .tl-period {
       font-family: var(--mono);
-      font-size: .72rem;
+      font-size: var(--fs-xs);
       color: var(--ink-faint);
       white-space: nowrap;
     }
 
     .tl-org {
       font-family: var(--mono);
-      font-size: .78rem;
+      font-size: var(--fs-xs);
       color: var(--rust);
       margin-bottom: 8px;
     }
 
     .tl-desc {
       color: var(--ink-soft);
-      font-size: .94rem;
+      font-size: var(--fs-base);
       max-width: 62ch;
     }
 
@@ -660,7 +812,7 @@
 
     .stack-label {
       font-family: var(--mono);
-      font-size: .72rem;
+      font-size: var(--fs-xs);
       color: var(--rust);
       letter-spacing: .05em;
       text-transform: uppercase;
@@ -675,11 +827,23 @@
 
     .chip {
       font-family: var(--mono);
-      font-size: .78rem;
-      padding: 6px 12px;
+      font-size: var(--fs-xs);
+      padding: 6px 12px 6px 8px;
       border: 1px solid var(--line-strong);
       color: var(--ink);
       background: var(--card);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chip::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      flex: none;
+      border: 1px solid var(--rust);
+      background: repeating-linear-gradient(45deg, var(--rust-soft) 0 2px, transparent 2px 4px);
     }
 
     /* FORMAÇÃO */
@@ -697,27 +861,27 @@
 
     .edu-block h3 {
       font-family: var(--display);
-      font-size: 1.1rem;
+      font-size: var(--fs-lg);
       margin-bottom: 4px;
     }
 
     .edu-block .org {
       font-family: var(--mono);
-      font-size: .78rem;
+      font-size: var(--fs-xs);
       color: var(--rust);
       margin-bottom: 4px;
     }
 
     .edu-block .period {
       font-family: var(--mono);
-      font-size: .72rem;
+      font-size: var(--fs-2xs);
       color: var(--ink-faint);
       margin-bottom: 12px;
     }
 
     .edu-block p {
       color: var(--ink-soft);
-      font-size: .94rem;
+      font-size: var(--fs-base);
     }
 
     .cert-list {
@@ -729,17 +893,30 @@
       padding: 12px 14px;
       margin-bottom: 8px;
       background: var(--card);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .cert-list li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      margin-top: 5px;
+      flex: none;
+      border: 1.5px solid var(--rust);
+      border-radius: 50%;
     }
 
     .cert-list .cname {
       font-family: var(--display);
-      font-size: .92rem;
+      font-size: var(--fs-md);
       font-weight: 600;
     }
 
     .cert-list .cmeta {
       font-family: var(--mono);
-      font-size: .7rem;
+      font-size: var(--fs-xs);
       color: var(--ink-faint);
       margin-top: 3px;
     }
@@ -768,11 +945,12 @@
       border: 1px solid var(--line-strong);
       padding: 16px;
       background: var(--card);
+      position: relative;
     }
 
     .contact-card .clabel {
       font-family: var(--mono);
-      font-size: .66rem;
+      font-size: var(--fs-2xs);
       color: var(--ink-faint);
       letter-spacing: .05em;
       text-transform: uppercase;
@@ -781,7 +959,7 @@
 
     .contact-card a {
       font-family: var(--mono);
-      font-size: .88rem;
+      font-size: var(--fs-md);
     }
 
     .foot-bottom {
@@ -790,7 +968,7 @@
       justify-content: space-between;
       gap: 10px;
       font-family: var(--mono);
-      font-size: .68rem;
+      font-size: var(--fs-xs);
       color: var(--ink-faint);
       border-top: 1px solid var(--line);
       padding-top: 20px;
@@ -836,6 +1014,13 @@
           </div>
         </div>
         <div>
+          <div class="dim-line" aria-hidden="true">
+            <span class="dim-cap"></span>
+            <span class="dim-rule"></span>
+            <span class="dim-label">Escala 1:1</span>
+            <span class="dim-rule"></span>
+            <span class="dim-cap"></span>
+          </div>
           <div class="diagram-wrap">
             <svg viewBox="0 0 200 200" aria-label="Diagrama de Clean Architecture, camadas em anéis concêntricos">
               <circle class="ring draw" cx="100" cy="100" r="90" style="animation-delay:0s" />
@@ -859,13 +1044,16 @@
       <div class="sec-head">
         <span class="sec-num">01</span>
         <h2 class="sec-title">Projetos</h2>
+        <span class="sheet-code">Folha 01/06</span>
         <p class="sec-sub">Trabalho real, com cliente, equipe e decisão de arquitetura — não só exercício de curso.</p>
+        <p class="proj-legend">Convenção de traço: linha contínua = concluído · linha tracejada = em andamento.</p>
       </div>
 
       <div class="proj-grid">
 
-        <div class="proj-card">
+        <div class="proj-card in-progress">
           <div class="proj-top">
+            <span class="proj-index">01</span>
             <span class="proj-role">PO &amp; Tech Lead Backend</span>
             <span class="proj-status">Projeto Integrador IV · iniciado no PI I · jan 2025 — atual</span>
           </div>
@@ -887,8 +1075,9 @@
           </div>
         </div>
 
-        <div class="proj-card">
+        <div class="proj-card in-progress">
           <div class="proj-top">
+            <span class="proj-index">02</span>
             <span class="proj-role">Arquitetura &amp; Backend</span>
             <span class="proj-status">Projeto em dupla · dez 2025 — atual</span>
           </div>
@@ -905,12 +1094,13 @@
             <span class="tag">SQL Server</span><span class="tag">Clean Architecture</span><span class="tag">DDD</span>
           </div>
           <div class="proj-links">
-            <a href="https://github.com/sandersonnexum/Vestigia" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="https://github.com/sandersonnexum/Vestigia" target="_blank" rel="noopener">GitHub</a>
           </div>
         </div>
 
-        <div class="proj-card">
+        <div class="proj-card in-progress">
           <div class="proj-top">
+            <span class="proj-index">03</span>
             <span class="proj-role">Gestor de Projetos &amp; Dev Full-Stack</span>
             <span class="proj-status">Cronos Tecnologia · mai 2026 — atual</span>
           </div>
@@ -940,6 +1130,7 @@
         <div class="proj-card">
           <div class="seal"><span class="n">1º</span><span class="t">PRÊMIO<br>MGI · 2025</span></div>
           <div class="proj-top">
+            <span class="proj-index">04</span>
             <span class="proj-role">Estágio · Ministério da Defesa (DTI)</span>
             <span class="proj-status">set 2024 — ago 2026 (concluído)</span>
           </div>
@@ -963,27 +1154,27 @@
       <div class="proj-mini-head">Outros projetos</div>
       <div class="proj-mini-grid">
         <div class="proj-mini">
-          <h4>Organum</h4>
+          <h4><span class="mini-index">D-05</span>Organum</h4>
           <p>Biblioteca pessoal e comunidade leitora — full stack solo em Go, Vue.js 3 e MongoDB, API REST documentada
             via Postman.</p>
-          <a href="https://github.com/sandersonnexum/Organum" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://github.com/sandersonnexum/Organum" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="proj-mini">
-          <h4>Ratio Culinae</h4>
+          <h4><span class="mini-index">D-06</span>Ratio Culinae</h4>
           <p>App Android nativo em Java com API Gemini para sugestão de receitas, Firebase Auth e cadastro de
             ingredientes por voz.</p>
-          <a href="https://github.com/sandersonnexum/RC-Android" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://github.com/sandersonnexum/RC-Android" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="proj-mini">
-          <h4>Apparatus Operandi</h4>
+          <h4><span class="mini-index">D-07</span>Apparatus Operandi</h4>
           <p>Shell de linha de comando em C++ para o MiniSO — autenticação, controle de acesso a arquivos e persistência
             entre sessões.</p>
-          <a href="https://github.com/sandersonnexum/Apparatus-Operandi" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://github.com/sandersonnexum/Apparatus-Operandi" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="proj-mini">
-          <h4>Conclave</h4>
+          <h4><span class="mini-index">D-08</span>Conclave</h4>
           <p>Interface web responsiva em HTML e CSS puro, com foco em acessibilidade e otimização de layout.</p>
-          <a href="https://github.com/sandersonnexum/Conclave-Movie-UX" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://github.com/sandersonnexum/Conclave-Movie-UX" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </div>
@@ -994,6 +1185,7 @@
       <div class="sec-head">
         <span class="sec-num">02</span>
         <h2 class="sec-title">Sobre</h2>
+        <span class="sheet-code">Folha 02/06</span>
       </div>
       <p><strong>Sou Desenvolvedor Backend .NET em formação</strong>, focado em construir a ponte entre engenharia de
         software e resultado de negócio. Acredito que código só gera valor quando resolve uma dor real do negócio.</p>
@@ -1012,6 +1204,7 @@
       <div class="sec-head">
         <span class="sec-num">03</span>
         <h2 class="sec-title">Experiência</h2>
+        <span class="sheet-code">Folha 03/06</span>
       </div>
       <div class="timeline">
         <div class="tl-item">
@@ -1058,6 +1251,7 @@
       <div class="sec-head">
         <span class="sec-num">04</span>
         <h2 class="sec-title">Stack &amp; Competências</h2>
+        <span class="sheet-code">Folha 04/06</span>
       </div>
       <div class="stack-group">
         <div class="stack-label">Linguagens &amp; Frameworks</div>
@@ -1098,6 +1292,7 @@
       <div class="sec-head">
         <span class="sec-num">05</span>
         <h2 class="sec-title">Formação &amp; Certificações</h2>
+        <span class="sheet-code">Folha 05/06</span>
       </div>
       <div class="grid2">
         <div class="edu-block">
@@ -1109,16 +1304,22 @@
         </div>
         <ul class="cert-list">
           <li>
-            <div class="cname">Formação .NET Developer (93h)</div>
-            <div class="cmeta">DIO, 2025 — C#, .NET, EF Core, Azure, xUnit</div>
+            <div class="cert-body">
+              <div class="cname">Formação .NET Developer (93h)</div>
+              <div class="cmeta">DIO, 2025 — C#, .NET, EF Core, Azure, xUnit</div>
+            </div>
           </li>
           <li>
-            <div class="cname">Conceitos Básicos de Redes</div>
-            <div class="cmeta">Cisco, 2025 — Modelo OSI, TCP/IP, segurança de redes</div>
+            <div class="cert-body">
+              <div class="cname">Conceitos Básicos de Redes</div>
+              <div class="cmeta">Cisco, 2025 — Modelo OSI, TCP/IP, segurança de redes</div>
+            </div>
           </li>
           <li>
-            <div class="cname">Certificado de Apreciação por Excelência em Voluntariado</div>
-            <div class="cmeta">PMI, dez/2025</div>
+            <div class="cert-body">
+              <div class="cname">Certificado de Apreciação por Excelência em Voluntariado</div>
+              <div class="cmeta">PMI, dez/2025</div>
+            </div>
           </li>
         </ul>
       </div>
@@ -1130,6 +1331,7 @@
       <div class="sec-head">
         <span class="sec-num">06</span>
         <h2 class="sec-title">Contato</h2>
+        <span class="sheet-code">Folha 06/06</span>
       </div>
       <p>Aberto a oportunidades como desenvolvedor .NET backend júnior e a projetos freelance via Nexum. Vamos
         conversar?</p>
