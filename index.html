@@ -665,6 +665,16 @@
       height: auto;
     }
 
+    .sketch-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .sketch-gallery img {
+      border: 1px solid var(--line);
+    }
+
     .sketch-cap {
       font-family: var(--mono);
       font-size: var(--fs-2xs);
@@ -1061,6 +1071,13 @@
           <p class="proj-desc">Sistema de gestão para academias de bairro. Sou PO — valido requisitos, converso com
             stakeholders, respondo pela equipe — e Tech Lead Backend, decidindo arquitetura e opinando também no
             frontend.</p>
+          <div class="sketch">
+            <div class="sketch-gallery">
+              <img src="vitalitas-landing-page.png" alt="Landing page do Vitalitas">
+              <img src="vitalitas-login.png" alt="Tela de login do Vitalitas">
+            </div>
+            <div class="sketch-cap">Vitalitas — landing page e tela de autenticação</div>
+          </div>
           <div class="proj-facts">
             <div class="proj-fact"><span>Time</span>6 pessoas</div>
             <div class="proj-fact"><span>Perfis de acesso</span>4 (Admin, Funcionário, Professor, Aluno)</div>
