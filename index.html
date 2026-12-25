@@ -4,9 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sanderson Machado — Prancha de Projeto</title>
+  <title>Sanderson Machado — Desenvolvedor .NET Backend Júnior</title>
   <meta name="description"
-    content="Sanderson Machado — Desenvolvedor .NET Backend Júnior. Clean Architecture, DDD, Azure. Nexum: Business First, Code Later.">
+    content="C#, ASP.NET Core, SQL Server e Azure. Clinker Calculus, Vitalitas e o projeto premiado pelo MGI.">
+  <meta property="og:title" content="Sanderson Machado — Desenvolvedor .NET Backend Júnior">
+  <meta property="og:description"
+    content="C#, ASP.NET Core, SQL Server e Azure. Clinker Calculus, Vitalitas e o projeto premiado pelo MGI.">
+  <meta property="og:url" content="https://sandersonnexum.github.io">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
     href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap"
@@ -652,6 +656,11 @@
       margin-top: 2px;
     }
 
+    /* reserva o espaço do selo para ele não cobrir o texto do topo do card */
+    .seal + .proj-top {
+      padding-right: 72px;
+    }
+
     /* sketch wireframe of clinker calculus UI */
     .sketch {
       border: 1px solid var(--line-strong);
@@ -893,6 +902,18 @@
       font-size: var(--fs-base);
     }
 
+    /* previsto: mesma convenção de traço dos projetos (tracejado) */
+    .edu-block.planned {
+      margin-top: 28px;
+      padding: 18px;
+      border: 1px dashed var(--line-strong);
+      background: var(--card);
+    }
+
+    .cert-list li.planned {
+      border-style: dashed;
+    }
+
     .cert-list {
       list-style: none;
     }
@@ -971,6 +992,18 @@
       font-size: var(--fs-md);
     }
 
+    /* telas estreitas (390px): o e-mail em mono não cabia e gerava rolagem horizontal */
+    @media (max-width:420px) {
+      .contact-card {
+        min-width: 0;
+      }
+
+      .contact-card a {
+        font-size: var(--fs-sm);
+        overflow-wrap: anywhere;
+      }
+    }
+
     .foot-bottom {
       display: flex;
       flex-wrap: wrap;
@@ -992,7 +1025,7 @@
   <div class="reg-mark br" aria-hidden="true"></div>
   <div class="titleblock" aria-hidden="true">
     PROJETO: <b>S. MACHADO</b><br>
-    FOLHA: 01/01 &nbsp;REV: 2026.08<br>
+    FOLHA: 01/01 &nbsp;REV: 2026.12<br>
     ESCALA: — &nbsp;NEXUM
   </div>
 
@@ -1014,9 +1047,9 @@
       <div class="hero-grid">
         <div>
           <div class="eyebrow">Nexum — Business First, Code Later</div>
-          <h1>Desenvolvedor .NET Backend, formado em resolver problema real antes de código</h1>
-          <p class="lede">Clean Architecture e DDD aplicados fora do papel — em sistemas que já rodam com cliente e
-            usuário de verdade. Busco minha primeira posição júnior pra crescer junto de um time.</p>
+          <h1>Desenvolvedor .NET Backend Júnior: primeiro o problema, depois o código.</h1>
+          <p class="lede">Clean Architecture e DDD em projeto real: o Clinker Calculus, em homologação. Busco uma vaga
+            de backend júnior, remota ou híbrida em Brasília.</p>
           <div class="hero-actions">
             <a href="#projetos" class="btn primary">Ver projetos</a>
             <a href="#contato" class="btn ghost">Contato</a>
@@ -1055,7 +1088,7 @@
         <h2 class="sec-title">Projetos</h2>
         <span class="sheet-code">Folha 01/06</span>
         <p class="sec-sub">Projetos de verdade, com cliente cobrando prazo, gente contando comigo e decisões de
-          arquitetura que são minhas — não exercício de curso pra tirar nota.</p>
+          arquitetura que são minhas.</p>
         <p class="proj-legend">Convenção de traço: linha contínua = concluído · linha tracejada = em andamento.</p>
       </div>
 
@@ -1064,67 +1097,13 @@
         <div class="proj-card in-progress">
           <div class="proj-top">
             <span class="proj-index">01</span>
-            <span class="proj-role">PO &amp; Tech Lead Backend</span>
-            <span class="proj-status">Projeto Integrador IV · iniciado no PI I · jan 2025 — atual</span>
-          </div>
-          <h3>Vitalitas</h3>
-          <p class="proj-desc">Sistema de gestão para academias de bairro. Sou PO — valido requisitos, converso com
-            stakeholders, respondo pela equipe — e Tech Lead Backend, decidindo arquitetura e opinando também no
-            frontend.</p>
-          <div class="sketch">
-            <div class="sketch-gallery">
-              <img src="vitalitas-landing-page.png" alt="Landing page do Vitalitas">
-              <img src="vitalitas-login.png" alt="Tela de login do Vitalitas">
-            </div>
-            <div class="sketch-cap">Vitalitas — landing page e tela de autenticação</div>
-          </div>
-          <div class="proj-facts">
-            <div class="proj-fact"><span>Time</span>6 pessoas</div>
-            <div class="proj-fact"><span>Perfis de acesso</span>4 (Admin, Funcionário, Professor, Aluno)</div>
-            <div class="proj-fact"><span>Segurança</span>bcrypt, JWT</div>
-          </div>
-          <div class="tags">
-            <span class="tag">C#</span><span class="tag">ASP.NET Core</span><span class="tag">React</span>
-            <span class="tag">TypeScript</span><span class="tag">SQL Server</span>
-          </div>
-          <div class="proj-links">
-            <span class="disabled">Repositório privado — Azure DevOps</span>
-          </div>
-        </div>
-
-        <div class="proj-card in-progress">
-          <div class="proj-top">
-            <span class="proj-index">02</span>
-            <span class="proj-role">Arquitetura &amp; Backend</span>
-            <span class="proj-status">Projeto em dupla · dez 2025 — atual</span>
-          </div>
-          <h3>Vestigia</h3>
-          <p class="proj-desc">Sistema de gestão financeira pessoal (PFM) inteligente. Clean Architecture e DDD isolando
-            as regras de negócio financeiras, com planejamento de integração de IA para análise preditiva de gastos.</p>
-          <div class="proj-facts">
-            <div class="proj-fact"><span>Equipe</span>2 pessoas</div>
-            <div class="proj-fact"><span>Fase</span>Iniciação e modelagem</div>
-            <div class="proj-fact"><span>Documentação</span>ADRs</div>
-          </div>
-          <div class="tags">
-            <span class="tag">.NET 9</span><span class="tag">C#</span><span class="tag">Entity Framework Core</span>
-            <span class="tag">SQL Server</span><span class="tag">Clean Architecture</span><span class="tag">DDD</span>
-          </div>
-          <div class="proj-links">
-            <a href="https://github.com/sandersonnexum/Vestigia" target="_blank" rel="noopener">GitHub</a>
-          </div>
-        </div>
-
-        <div class="proj-card in-progress">
-          <div class="proj-top">
-            <span class="proj-index">03</span>
-            <span class="proj-role">Gestor de Projetos &amp; Dev Full-Stack</span>
-            <span class="proj-status">Cronos Tecnologia · mai 2026 — atual</span>
+            <span class="proj-role">Desenvolvedor .NET Backend e Fundador</span>
+            <span class="proj-status">Cronos Sistemas · jun 2026 — atual (em andamento)</span>
           </div>
           <h3>Clinker Calculus</h3>
-          <p class="proj-desc">Sistema web para a <strong>Clinker Engenharia</strong> (Engenharia Civil), contratado
-            formalmente via TAP, centralizando dados operacionais hoje controlados em papel e digital de forma
-            descentralizada — processo novo para a sede física que a empresa acabou de abrir.</p>
+          <p class="proj-desc">Sistema de gestão de materiais, projetos e obras para a <strong>Clinker
+              Engenharia</strong>. Módulo de materiais em homologação. API em .NET 10 com Clean Architecture e DDD,
+            hospedada no Azure.</p>
           <div class="sketch">
             <img src="clinker-login.png" alt="Tela de login do Clinker Calculus">
             <div class="sketch-cap">Clinker Calculus — Tela de autenticação</div>
@@ -1133,10 +1112,9 @@
             <div class="proj-fact"><span>Equipe</span>2 devs</div>
             <div class="proj-fact"><span>Escopo MVP</span>Login, materiais, projetos</div>
             <div class="proj-fact"><span>Perfis</span>Gestor, admin, operacional</div>
-            <div class="proj-fact"><span>Modelagem</span>12 tabelas no DER</div>
           </div>
           <div class="tags">
-            <span class="tag">.NET 9</span><span class="tag">Clean Architecture</span><span class="tag">DDD</span>
+            <span class="tag">.NET 10</span><span class="tag">Clean Architecture</span><span class="tag">DDD</span>
             <span class="tag">Entity Framework Core</span><span class="tag">Azure App Services</span>
           </div>
           <div class="proj-links">
@@ -1145,24 +1123,55 @@
         </div>
 
         <div class="proj-card">
+          <div class="proj-top">
+            <span class="proj-index">02</span>
+            <span class="proj-role">PO &amp; Tech Lead Backend</span>
+            <span class="proj-status">Projeto Integrador, UniCEUB · jan 2025 — dez 2026 (concluído)</span>
+          </div>
+          <h3>Vitalitas</h3>
+          <p class="proj-desc">SaaS multi-tenant de gestão para academias. Fui PO e líder técnico do backend.</p>
+          <div class="sketch">
+            <div class="sketch-gallery">
+              <img src="vitalitas-landing-page.png" alt="Landing page do Vitalitas">
+              <img src="vitalitas-login.png" alt="Tela de login do Vitalitas">
+            </div>
+            <div class="sketch-cap">Vitalitas — landing page e tela de autenticação</div>
+          </div>
+          <div class="proj-facts">
+            <div class="proj-fact"><span>Time</span>7 pessoas</div>
+            <div class="proj-fact"><span>Testes automatizados</span>Mais de 2.500</div>
+            <div class="proj-fact"><span>Perfis de acesso</span>4 (Admin, Funcionário, Professor, Aluno)</div>
+            <div class="proj-fact"><span>Segurança</span>JWT</div>
+          </div>
+          <div class="tags">
+            <span class="tag">C#</span><span class="tag">ASP.NET Core</span><span class="tag">.NET 9</span>
+            <span class="tag">Dapper</span><span class="tag">EF Core</span><span class="tag">SQL Server</span>
+            <span class="tag">JWT</span><span class="tag">React</span><span class="tag">TypeScript</span>
+            <span class="tag">React Native</span><span class="tag">Azure DevOps</span>
+          </div>
+          <div class="proj-links">
+            <span class="disabled">Repositório privado — Azure DevOps</span>
+          </div>
+        </div>
+
+        <div class="proj-card">
           <div class="seal"><span class="n">1º</span><span class="t">PRÊMIO<br>MGI · 2025</span></div>
           <div class="proj-top">
-            <span class="proj-index">04</span>
+            <span class="proj-index">03</span>
             <span class="proj-role">Estágio · Ministério da Defesa (DTI)</span>
             <span class="proj-status">set 2024 — ago 2026 (concluído)</span>
           </div>
           <h3>PTD — Plano de Transformação Digital</h3>
-          <p class="proj-desc">Desenvolvi sozinho o PTD do Ministério da Defesa, premiado com 1º lugar na categoria
-            Destaque em Gestão e Governança pelo MGI. Também desenvolvi sozinho o PLOA Hub (planejamento orçamentário) e
-            o Portal de Entregas (relatório de gestão anual).</p>
+          <p class="proj-desc">Desenvolvi sozinho o app e o painel do Plano de Transformação Digital. O Ministério
+            recebeu o 1º lugar no Prêmio Destaque em Gestão e Governança 2025 (MGI). Também desenvolvi o Portal de
+            Entregas e iniciei o PLOA Hub.</p>
           <div class="proj-facts">
             <div class="proj-fact"><span>Reconhecimento</span>1º lugar, MGI 2025</div>
-            <div class="proj-fact"><span>Entregas</span>PTD, PLOA Hub, Portal de Entregas</div>
+            <div class="proj-fact"><span>Entregas</span>PTD e Portal de Entregas</div>
           </div>
           <div class="tags">
             <span class="tag">Power Apps</span><span class="tag">Power Automate</span><span
               class="tag">SharePoint</span>
-            <span class="tag">Segurança da Informação</span>
           </div>
         </div>
 
@@ -1171,27 +1180,18 @@
       <div class="proj-mini-head">Outros projetos</div>
       <div class="proj-mini-grid">
         <div class="proj-mini">
-          <h4><span class="mini-index">D-05</span>Organum</h4>
-          <p>Biblioteca pessoal e comunidade leitora — full stack solo em Go, Vue.js 3 e MongoDB, API REST documentada
-            via Postman.</p>
-          <a href="https://github.com/sandersonnexum/Organum" target="_blank" rel="noopener">GitHub</a>
+          <h4><span class="mini-index">D-04</span>Organum</h4>
+          <p>Biblioteca pessoal — full stack solo em Go, Vue.js 3 e MongoDB, API REST documentada via Postman.</p>
         </div>
         <div class="proj-mini">
-          <h4><span class="mini-index">D-06</span>Ratio Culinae</h4>
+          <h4><span class="mini-index">D-05</span>Ratio Culinae</h4>
           <p>App Android nativo em Java com API Gemini para sugestão de receitas, Firebase Auth e cadastro de
             ingredientes por voz.</p>
-          <a href="https://github.com/sandersonnexum/RC-Android" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="proj-mini">
-          <h4><span class="mini-index">D-07</span>Apparatus Operandi</h4>
-          <p>Shell de linha de comando em C++ para o MiniSO — autenticação, controle de acesso a arquivos e persistência
-            entre sessões.</p>
-          <a href="https://github.com/sandersonnexum/Apparatus-Operandi" target="_blank" rel="noopener">GitHub</a>
-        </div>
-        <div class="proj-mini">
-          <h4><span class="mini-index">D-08</span>Conclave</h4>
-          <p>Interface web responsiva em HTML e CSS puro, com foco em acessibilidade e otimização de layout.</p>
-          <a href="https://github.com/sandersonnexum/Conclave-Movie-UX" target="_blank" rel="noopener">GitHub</a>
+          <h4><span class="mini-index">D-06</span>Apparatus Operandi</h4>
+          <p>Shell em C++ de um mini sistema operacional: processos com fork/waitpid, autenticação, controle de acesso
+            a arquivos e persistência.</p>
         </div>
       </div>
     </div>
@@ -1204,15 +1204,11 @@
         <h2 class="sec-title">Sobre</h2>
         <span class="sheet-code">Folha 02/06</span>
       </div>
-      <p><strong>Sou Desenvolvedor Backend .NET em formação</strong>, focado em construir a ponte entre engenharia de
-        software e resultado de negócio. Acredito que código só gera valor quando resolve uma dor real do negócio.</p>
-      <p>No estágio no DTI (Ministério da Defesa), desenvolvi sozinho o PTD — Plano de Transformação Digital do
-        Ministério —, premiado com 1º lugar pelo MGI. Aplico Clean Architecture e DDD em projetos de backend: lidero um
-        time de 6 pessoas no Vitalitas e desenvolvo o Vestigia, em dupla, ainda em andamento. Atualmente sou freelancer
-        via Cronos Tecnologia num sistema de gestão para uma empresa de engenharia civil, com arquitetura de nuvem
-        pensada para custo desde o início.</p>
-      <p>Busco minha primeira oportunidade como desenvolvedor backend júnior, para crescer ao lado de um time que
-        valorize boas práticas de arquitetura — e sigo disponível para projetos freelance via Nexum.</p>
+      <p><strong>Concluí em dezembro de 2026 as aulas de Ciência da Computação no UniCEUB.</strong> Antes de escrever
+        código, procuro entender o problema do negócio.</p>
+      <p>No estágio no Ministério da Defesa, desenvolvi sozinho o app e o painel do Plano de Transformação Digital.
+        Hoje, pela Cronos Sistemas, desenvolvo o Clinker Calculus.</p>
+      <p>Busco uma vaga de desenvolvedor backend júnior, remota ou híbrida em Brasília.</p>
     </div>
   </section>
 
@@ -1226,21 +1222,11 @@
       <div class="timeline">
         <div class="tl-item">
           <div class="tl-head">
-            <span class="tl-role">Desenvolvedor .NET Full Stack (Freelance)</span>
-            <span class="tl-period">mai 2026 — atual</span>
+            <span class="tl-role">Desenvolvedor .NET Backend e Fundador</span>
+            <span class="tl-period">jun 2026 — atual</span>
           </div>
-          <div class="tl-org">Cronos Tecnologia</div>
-          <div class="tl-desc">Soluções corporativas sob medida como parceria dentro da minha operação Nexum. Projeto
-            atual: Clinker Calculus (ver Projetos).</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-head">
-            <span class="tl-role">Vice-Representante de Turma</span>
-            <span class="tl-period">fev 2026 — atual</span>
-          </div>
-          <div class="tl-org">UniCEUB</div>
-          <div class="tl-desc">Elo de comunicação entre os estudantes do último ano de Ciência da Computação e a
-            coordenação acadêmica.</div>
+          <div class="tl-org">Cronos Sistemas</div>
+          <div class="tl-desc">Projetos sob medida. Projeto atual: Clinker Calculus (ver Projetos).</div>
         </div>
         <div class="tl-item done">
           <div class="tl-head">
@@ -1248,14 +1234,14 @@
             <span class="tl-period">set 2024 — ago 2026</span>
           </div>
           <div class="tl-org">Ministério da Defesa (DTI)</div>
-          <div class="tl-desc">PTD, PLOA Hub e Portal de Entregas — ver detalhes em Projetos.</div>
+          <div class="tl-desc">PTD e Portal de Entregas; PLOA Hub iniciado — ver detalhes em Projetos.</div>
         </div>
         <div class="tl-item done">
           <div class="tl-head">
             <span class="tl-role">Voluntário Técnico em Projetos Ágeis</span>
             <span class="tl-period">jun 2025 — abr 2026</span>
           </div>
-          <div class="tl-org">PMI Distrito Federal</div>
+          <div class="tl-org">PMI-DF · Voluntariado</div>
           <div class="tl-desc">Prospecção de fornecedores, sustentação de infraestrutura web e staff no PMI-DF Summit
             2025. Certificado de Apreciação por Excelência em Voluntariado (PMI, dez/2025).</div>
         </div>
@@ -1273,8 +1259,9 @@
       <div class="stack-group">
         <div class="stack-label">Linguagens &amp; Frameworks</div>
         <div class="chip-row">
-          <span class="chip">C#</span><span class="chip">.NET 9</span><span class="chip">ASP.NET Core</span>
-          <span class="chip">Go (Golang)</span><span class="chip">React</span>
+          <span class="chip">C#</span><span class="chip">.NET 9 e 10</span><span class="chip">ASP.NET Core</span>
+          <span class="chip">Go (Golang)</span><span class="chip">TypeScript</span><span class="chip">React</span>
+          <span class="chip">React Native</span>
         </div>
       </div>
       <div class="stack-group">
@@ -1288,16 +1275,16 @@
       <div class="stack-group">
         <div class="stack-label">Dados &amp; Nuvem</div>
         <div class="chip-row">
-          <span class="chip">SQL Server</span><span class="chip">Entity Framework Core</span>
-          <span class="chip">Microsoft Azure</span><span class="chip">App Services</span><span class="chip">Function
-            Apps</span>
+          <span class="chip">SQL Server</span><span class="chip">Entity Framework Core</span><span class="chip">Dapper</span>
+          <span class="chip">Microsoft Azure</span><span class="chip">App Services</span>
         </div>
       </div>
       <div class="stack-group">
         <div class="stack-label">Governança &amp; Ferramentas</div>
         <div class="chip-row">
-          <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Scrum</span>
-          <span class="chip">Power Automate</span><span class="chip">SharePoint</span>
+          <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Azure DevOps</span><span
+            class="chip">Scrum</span>
+          <span class="chip">Power Apps</span><span class="chip">Power Automate</span><span class="chip">SharePoint</span>
           <span class="chip">Engenharia de Requisitos</span><span class="chip">Segurança da Informação</span>
         </div>
       </div>
@@ -1312,12 +1299,18 @@
         <span class="sheet-code">Folha 05/06</span>
       </div>
       <div class="grid2">
-        <div class="edu-block">
-          <h3>Bacharelado em Ciência da Computação</h3>
-          <div class="org">UniCEUB — Centro Universitário de Brasília</div>
-          <div class="period">jan 2023 — dez 2026 (previsão) · 8º semestre · MGA 9,0</div>
-          <p>Cursando atualmente Teste e Qualidade de Software, Segurança Digital, Computação em Nuvem (optativa) e o
-            Projeto Integrador IV (Vitalitas).</p>
+        <div>
+          <div class="edu-block">
+            <h3>Bacharelado em Ciência da Computação</h3>
+            <div class="org">UniCEUB — Centro Universitário de Brasília</div>
+            <div class="period">jan 2023 — dez 2026 · média 9 de 10 · colação em fev/2027</div>
+            <p>Vice-representante de turma no 1º semestre de 2026.</p>
+          </div>
+          <div class="edu-block planned">
+            <h3>MBA em Engenharia de Software</h3>
+            <div class="org">USP/Esalq</div>
+            <div class="period">Previsto: início em abr/2027</div>
+          </div>
         </div>
         <ul class="cert-list">
           <li>
@@ -1338,6 +1331,12 @@
               <div class="cmeta">PMI, dez/2025</div>
             </div>
           </li>
+          <li class="planned">
+            <div class="cert-body">
+              <div class="cname">AZ-900</div>
+              <div class="cmeta">Próxima certificação</div>
+            </div>
+          </li>
         </ul>
       </div>
     </div>
@@ -1350,8 +1349,7 @@
         <h2 class="sec-title">Contato</h2>
         <span class="sheet-code">Folha 06/06</span>
       </div>
-      <p>Aberto a oportunidades como desenvolvedor .NET backend júnior e a projetos freelance via Nexum. Vamos
-        conversar?</p>
+      <p>Aberto a vagas de backend .NET júnior. Projetos sob medida pela Cronos Sistemas.</p>
       <div class="contact-row">
         <div class="contact-card">
           <div class="clabel">E-mail</div>
